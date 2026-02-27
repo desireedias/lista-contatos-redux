@@ -1,6 +1,10 @@
 import styled, { createGlobalStyle } from 'styled-components'
 import variaveis from './variaveis'
 
+type CampoProps = {
+  $temErro?: boolean
+}
+
 const EstiloGlobal = createGlobalStyle`
 *{
   margin: 0;
@@ -9,6 +13,10 @@ const EstiloGlobal = createGlobalStyle`
   font-family: "Roboto", sans-serif;
   list-style: none;
   text-decoration: none;
+
+  body{
+    background-color: #cccccc96;
+  }
 }
 `
 export const Container = styled.div`
@@ -17,41 +25,85 @@ export const Container = styled.div`
 `
 
 export const MainContainer = styled.main`
-  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: 8px;
+  align-items: start;
+  max-width: 1200px;
+  width: 100%;
   height: 100vh;
-  overflow-y: scroll;
+  padding: 40px;
+  overflow-y: auto;
 `
 
 export const Mensagem = styled.p`
   display: block;
-  margin: 40px 0;
-  font-size: 18px;
-  font-weight: bold;
+  margin: 16px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: ${variaveis.corFocus};
 `
 
-export const Campo = styled.input`
-  padding: 8px;
-  border-radius: 8px;
-  font-weight: bold;
-  color: #47474766;
-  border-color: #47474766;
+export const Campo = styled.input<CampoProps>`
+  padding: 16px 24px;
+  margin-top: 12px;
+  font-size: 16px;
+  border-radius: 16px;
+  color: black;
+  border: 1px solid
+    ${(props) => (props.$temErro ? variaveis.corErro : '#47474766')};
+  outline: none;
+  cursor: pointer;
   background-color: #fff;
   width: 100%;
+
+  &:focus {
+    border-color: ${variaveis.corFocus};
+
+    &::placeholder {
+      color: black;
+    }
+  }
+`
+
+export const MensagemErro = styled.span`
+  display: block;
+  color: ${variaveis.corErro};
+  font-size: 12px;
+  font-style: italic;
+  padding: 4px;
 `
 
 export const Botao = styled.button`
-  color: #fff;
-  font-size: 12px;
-  font-weight: bold;
-  padding: 8px 12px;
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 30px;
   cursor: pointer;
-  border: none;
-  background-color: #273640;
-  border-radius: 8px;
-  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d; /* Cinza médio para estado inativo */
+  text-transform: capitalize;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+  transition: all 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00b094;
+    color: #00b094;
+    background-color: #fafffe;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
 `
 export const BotaoSalvar = styled(Botao)`
-  background-color: ${variaveis.verde};
+  background-color: ${variaveis.corFocus};
+  color: #fff;
+  border: 2px solid ${variaveis.corFocus};
 `
 
 export default EstiloGlobal

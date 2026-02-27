@@ -9,7 +9,12 @@ import Cadastro from './Pages/Cadastro'
 const rotas = createBrowserRouter([
   {
     path: '/',
-    element: <Home />
+
+    element: (
+      <Container>
+        <Home />
+      </Container>
+    )
   },
   {
     path: '/novo',
@@ -21,9 +26,7 @@ function App() {
   return (
     <Provider store={store}>
       <EstiloGlobal />
-      <Container>
-        <RouterProvider router={rotas} />
-      </Container>
+      <RouterProvider router={rotas} />
     </Provider>
   )
 }

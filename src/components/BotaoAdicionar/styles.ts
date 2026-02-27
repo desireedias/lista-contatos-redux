@@ -10,7 +10,7 @@ export const Circulo = styled(Link)`
   height: 64px;
   width: 64px;
   font-size: 40px;
-  background-color: ${variaveis.verde};
+  background-color: ${variaveis.corFocus};
   color: #fff;
   position: fixed;
   bottom: 40px;

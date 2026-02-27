@@ -1,6 +1,9 @@
 export default {
   vermelho: '#c23616',
-  verde: '#44bd32',
-  amarelo: '#f0c11a',
-  amarelo2: '#e1a32a'
+  verde: '#55efc4',
+  amarelo: '#ffeaa7',
+  amarelo2: '#e1a32a',
+  azul: '#74b9ff',
+  corFocus: '#00b894',
+  corErro: 'hsl(0, 100%, 67%)'
 }

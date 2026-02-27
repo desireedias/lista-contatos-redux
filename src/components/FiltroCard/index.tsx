@@ -1,21 +1,21 @@
 import { useDispatch, useSelector } from 'react-redux'
 import * as S from './styles'
-import * as enums from '../../utils/enums/Tarefa'
+import * as enums from '../../utils/enums/TipoDeContato'
 import { alterarFiltro } from '../../store/reducers/Filtro'
 import { RootReducer } from '../../store'
 
 //isola a lógica de apresentação (contador, legenda)
 export type Props = {
   legenda: string
-  criterio: 'prioridade' | 'status' | 'todas'
-  valor?: enums.Prioridade | enums.Status
+  criterio: 'tipoTag' | 'todos' | 'favoritos'
+  valor?: enums.TipoContato
 }
 
 const FiltroCard = ({ legenda, criterio, valor }: Props) => {
   const dispatch = useDispatch()
   //utilizando o useSelector para pegar as informaçoes do redux
   const filtro = useSelector((state: RootReducer) => state.filtro)
-  const tarefas = useSelector((state: RootReducer) => state.tarefas)
+  const contatos = useSelector((state: RootReducer) => state.contatos)
 
   //funcão faz uma comparação entre o ESTADO GLOBAL DO REDUX com as PROPRIEDADES(PROPS) recebidas pelos cards
   //ela retorna um valor boleano, e serve para dizer: "Ei, eu sou o filtro que esta selecionado agora?"
@@ -28,12 +28,12 @@ const FiltroCard = ({ legenda, criterio, valor }: Props) => {
 
   //funcao para contar as tarefas - utilizando a mesma logica de filtragem com o metodo length
   const contarTarefas = () => {
-    if (criterio === 'todas') return tarefas.itens.length
-    if (criterio === 'prioridade') {
-      return tarefas.itens.filter((item) => item.prioridade === valor).length
+    if (criterio === 'todos') return contatos.itens.length
+    if (criterio === 'favoritos') {
+      return contatos.itens.filter((item) => item.favorito).length
     }
-    if (criterio === 'status') {
-      return tarefas.itens.filter((item) => item.status === valor).length
+    if (criterio === 'tipoTag') {
+      return contatos.itens.filter((item) => item.tag === valor).length
     }
   }
 

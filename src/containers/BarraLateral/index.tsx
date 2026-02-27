@@ -4,7 +4,7 @@ import FiltroCard from '../../components/FiltroCard'
 import * as S from './styles'
 import { RootReducer } from '../../store'
 import { alterarTermo } from '../../store/reducers/Filtro'
-import * as enums from '../../utils/enums/Tarefa'
+import * as enums from '../../utils/enums/TipoDeContato'
 import { Botao, Campo } from '../../styles'
 
 type Props = {
@@ -23,37 +23,28 @@ const BarraLateral = ({ mostrarFiltros }: Props) => {
           <>
             <Campo
               type="text"
-              placeholder="Buscar"
+              placeholder="Buscar contato"
               value={termo}
               onChange={(evento) => dispatch(alterarTermo(evento.target.value))}
             />
             <S.Filtro>
               <FiltroCard
-                valor={enums.Status.PENDENTE}
-                criterio="status"
-                legenda="pendentes"
+                valor={enums.TipoContato.FAMILIA}
+                criterio="tipoTag"
+                legenda="Família"
               />
               <FiltroCard
-                valor={enums.Status.CONCLUIDA}
-                criterio="status"
-                legenda="concluidas"
+                valor={enums.TipoContato.TRABALHO}
+                criterio="tipoTag"
+                legenda="Trabalho"
               />
               <FiltroCard
-                valor={enums.Prioridade.URGENTE}
-                criterio="prioridade"
-                legenda="urgentes"
+                valor={enums.TipoContato.AMIGOS}
+                criterio="tipoTag"
+                legenda="Amigos"
               />
-              <FiltroCard
-                valor={enums.Prioridade.IMPORTANTE}
-                criterio="prioridade"
-                legenda="importantes"
-              />
-              <FiltroCard
-                valor={enums.Prioridade.NORMAL}
-                criterio="prioridade"
-                legenda="normal"
-              />
-              <FiltroCard criterio="todas" legenda="todas" />
+              <FiltroCard criterio="favoritos" legenda="Favoritos" />
+              <FiltroCard criterio="todos" legenda="todos" />
             </S.Filtro>
           </>
         ) : (

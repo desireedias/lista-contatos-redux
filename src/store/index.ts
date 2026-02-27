@@ -1,10 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit'
-import tarefasReducer from './reducers/Tarefa'
+import contatosReducer from './reducers/contatos'
 import filtroReducer from './reducers/Filtro'
 
 const store = configureStore({
   reducer: {
-    tarefas: tarefasReducer,
+    contatos: contatosReducer,
     filtro: filtroReducer
   }
 })
