@@ -34,7 +34,7 @@ const ListaDeContatos = () => {
     <MainContainer>
       {contatos.map((t) => (
         <Contato
-          key={t.nome}
+          key={t.id}
           id={t.id}
           nome={t.nome}
           telefone={t.telefone}
