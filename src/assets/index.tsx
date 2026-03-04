@@ -41,5 +41,5 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
 
 export const Icon = ({ name, ...props }: IconProps) => {
   const ComponentsIcon = Icons[name]
-  return <ComponentsIcon key={name} {...props} />
+  return <ComponentsIcon {...props} />
 }

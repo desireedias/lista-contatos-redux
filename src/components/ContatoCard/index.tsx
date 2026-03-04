@@ -25,6 +25,9 @@ const Contato = ({
   favorito
 }: Props) => {
   const dispatch = useDispatch()
+
+  console.log(`Contato: ${nomeOriginal} | Favorito: ${favorito}`)
+
   const [estaEditando, setEstaEditanto] = useState(false)
 
   //estados locais para edição
@@ -39,7 +42,7 @@ const Contato = ({
     setEmail(emailOriginal)
     setTelefone(telefoneOriginal)
     setTag(tagOriginal)
-  }, [nomeOriginal, emailOriginal, telefoneOriginal, tagOriginal])
+  }, [nomeOriginal, emailOriginal, telefoneOriginal, tagOriginal, favorito])
 
   function cancelarEdicao() {
     setEstaEditanto(false)

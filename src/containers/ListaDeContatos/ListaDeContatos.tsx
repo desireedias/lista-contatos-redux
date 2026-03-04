@@ -40,6 +40,7 @@ const ListaDeContatos = () => {
           telefone={t.telefone}
           email={t.email}
           tag={t.tag}
+          favorito={t.favorito}
         />
       ))}
     </MainContainer>

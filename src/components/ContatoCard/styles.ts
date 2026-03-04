@@ -86,11 +86,7 @@ export const IconBadge = styled.button`
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s;
-
-  svg {
-    color: #f1c40f;
-    transition: 0.2s;
-  }
+  background-color: transparent;
 `
 
 export const InputEdicao = styled.input`
