@@ -13,27 +13,40 @@ const EstiloGlobal = createGlobalStyle`
   font-family: "Roboto", sans-serif;
   list-style: none;
   text-decoration: none;
-
-  body{
-    background-color: #cccccc96;
-  }
 }
+
+ body{
+    background-color: #cccccc96;
+    overflow-x: hidden;
+  }
+
+
 `
 export const Container = styled.div`
-  display: grid;
-  grid-template-columns: 224px auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
 `
 
 export const MainContainer = styled.main`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
   gap: 8px;
   align-items: start;
   max-width: 1200px;
   width: 100%;
-  height: 100vh;
   padding: 40px;
-  overflow-y: auto;
+  margin: 0 auto;
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 `
 
 export const Mensagem = styled.p`
@@ -46,23 +59,25 @@ export const Mensagem = styled.p`
 
 export const Campo = styled.input<CampoProps>`
   padding: 16px 24px;
-  margin-top: 12px;
   font-size: 16px;
+  margin-top: 12px;
   border-radius: 16px;
   color: black;
   border: 1px solid
     ${(props) => (props.$temErro ? variaveis.corErro : '#47474766')};
   outline: none;
   cursor: pointer;
-  background-color: #fff;
+  background-color: ${variaveis.branco};
   width: 100%;
 
-  &:focus {
-    border-color: ${variaveis.corFocus};
+  &::placehoder {
+    color: ${variaveis.cinza};
+  }
 
-    &::placeholder {
-      color: black;
-    }
+  &:focus {
+    color: ${variaveis.cinza};
+    outline: none;
+    cursor: text;
   }
 `
 
@@ -90,8 +105,8 @@ export const Botao = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: #00b094;
-    color: #00b094;
+    border-color: ${variaveis.corFocus};
+    color: ${variaveis.corFocus};
     background-color: #fafffe;
     transform: translateY(-2px);
   }

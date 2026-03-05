@@ -6,6 +6,8 @@ import { RootReducer } from '../../store'
 import { alterarTermo } from '../../store/reducers/Filtro'
 import * as enums from '../../utils/enums/TipoDeContato'
 import { Botao, Campo } from '../../styles'
+import BotaoAdicionar from '../../components/BotaoAdicionar'
+import { Contact } from 'lucide-react'
 
 type Props = {
   mostrarFiltros: boolean
@@ -17,16 +19,28 @@ const BarraLateral = ({ mostrarFiltros }: Props) => {
   //lÊ o valor atual do termo de busca do redux
   const { termo } = useSelector((state: RootReducer) => state.filtro)
   return (
-    <S.Aside>
+    <S.BarraSuperior>
       <div>
         {mostrarFiltros ? (
-          <>
-            <Campo
-              type="text"
-              placeholder="Buscar contato"
-              value={termo}
-              onChange={(evento) => dispatch(alterarTermo(evento.target.value))}
-            />
+          <div>
+            <S.FlexContainerHeader>
+              <h2>
+                <Contact
+                  size={36}
+                  style={{ marginRight: '8px', verticalAlign: 'middle' }}
+                />
+                Contatos
+              </h2>
+              <Campo
+                type="text"
+                placeholder="Buscar contato"
+                value={termo}
+                onChange={(evento) =>
+                  dispatch(alterarTermo(evento.target.value))
+                }
+              />
+              <BotaoAdicionar />
+            </S.FlexContainerHeader>
             <S.Filtro>
               <FiltroCard
                 valor={enums.TipoContato.FAMILIA}
@@ -46,7 +60,7 @@ const BarraLateral = ({ mostrarFiltros }: Props) => {
               <FiltroCard criterio="favoritos" legenda="Favoritos" />
               <FiltroCard criterio="todos" legenda="todos" />
             </S.Filtro>
-          </>
+          </div>
         ) : (
           <Botao onClick={() => navigate('/')} type="button">
             Voltar a lista de tarefas
@@ -54,7 +68,7 @@ const BarraLateral = ({ mostrarFiltros }: Props) => {
         )}
         {/* o dispatch dispara a ação 'aterarTermo a cada tecla digitada, atualizando o Redux */}
       </div>
-    </S.Aside>
+    </S.BarraSuperior>
   )
 }
 export default BarraLateral

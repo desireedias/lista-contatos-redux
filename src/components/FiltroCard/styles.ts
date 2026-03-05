@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import variaveis from '../../styles/variaveis'
 
 type Props = {
   $ativo: boolean
@@ -6,14 +7,21 @@ type Props = {
 
 export const Card = styled.div<Props>`
   padding: 8px;
-  border: 1px solid ${(props) => (props.$ativo ? '#00b894' : 'transparent')};
-  background-color: ${(props) => (props.$ativo ? '#fff' : 'transparent')};
-  color: ${(props) => (props.$ativo ? '#00b894' : '#5e5e5e')};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid
+    ${(props) => (props.$ativo ? variaveis.roxo : 'transparent')};
+  background-color: ${(props) =>
+    props.$ativo ? variaveis.branco : 'transparent'};
+  color: ${(props) => (props.$ativo ? variaveis.roxo : variaveis.cinza)};
   border-radius: 8px;
   cursor: pointer;
 
   &:hover {
-    background-color: ${(props) => (props.$ativo ? '#fff' : '#e0e0e0')};
+    background-color: ${(props) =>
+      props.$ativo ? variaveis.branco : variaveis.cinzaClaro};
   }
 `
 

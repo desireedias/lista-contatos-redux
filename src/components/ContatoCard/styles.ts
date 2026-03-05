@@ -47,6 +47,7 @@ export const Titulo = styled.input`
   background: transparent;
   width: 100%;
   outline: none;
+  color: ${variaveis.corFocus};
 
   &:disabled {
     color: #2c3e50;
